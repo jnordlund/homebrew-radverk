@@ -1,17 +1,23 @@
 # Radverk for Homebrew
 
-[Radverk](https://github.com/jnordlund/radverk) is a SQL Server workspace for the terminal. This tap installs the Developer ID signed and Apple-notarized command-line executable for Apple Silicon Macs.
+[Radverk](https://github.com/jnordlund/radverk) is a SQL Server terminal workspace for Apple Silicon Macs.
 
 ## Install
 
 ```sh
-brew tap jnordlund/radverk
-brew trust --formula jnordlund/radverk/radverk
 brew install jnordlund/radverk/radverk
-radverk --version
 ```
 
-On older versions of Homebrew without `brew trust`, skip that line. Start `radverk` to try the demo without a database. The optional [SQL Server and DacFx tools](https://github.com/jnordlund/radverk#readme) are separate.
+Run `radverk --version` to check the installation. Start `radverk` to try the demo without a database.
+
+Starting with 0.1.1, the formula installs SQL formatting (F7), current-statement execution (F8) and BACPAC/DACPAC tools automatically. It fetches a private .NET 10 runtime and SqlPackage from Microsoft and verifies both downloads. No separate SDK or system-wide .NET installation is required.
+
+## Upgrade
+
+```sh
+brew update
+brew upgrade jnordlund/radverk/radverk
+```
 
 ## Remove
 
