@@ -10,7 +10,7 @@ brew install jnordlund/radverk/radverk
 
 Run `radverk --version` to check the installation. Start `radverk` to try the demo without a database.
 
-Starting with 0.1.1, the formula installs SQL formatting (F7), current-statement execution (F8) and BACPAC/DACPAC tools automatically. It fetches a private .NET 10 runtime and SqlPackage from Microsoft and verifies both downloads. No separate SDK or system-wide .NET installation is required.
+Radverk 0.3.0 includes live syntax checks, SQL formatting (F7), current-statement execution (F8), BACPAC/DACPAC tools and support for offline XEL files. The formula downloads a private .NET 10 runtime, SqlPackage, XELite and System.IO.Hashing from Microsoft and verifies each checksum. No separate SDK or system-wide .NET installation is required.
 
 ## Upgrade
 

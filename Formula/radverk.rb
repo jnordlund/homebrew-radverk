@@ -1,9 +1,9 @@
 class Radverk < Formula
   desc "SQL Server workspace for the terminal"
   homepage "https://github.com/jnordlund/radverk"
-  url "https://github.com/jnordlund/radverk/releases/download/v0.1.1/radverk-0.1.1-aarch64-apple-darwin.tar.gz"
-  version "0.1.1"
-  sha256 "c02e1a9717090aae4b232bd82fcf3223ed3f42396a44091d05cf74dc915bd647"
+  url "https://github.com/jnordlund/radverk/releases/download/v0.3.0/radverk-0.3.0-aarch64-apple-darwin.tar.gz"
+  version "0.3.0"
+  sha256 "6cb2809c49a12eaf27049d09db85290603610653546fee7a86595d20f35661ba"
   license "MIT"
 
   depends_on arch: :arm64
@@ -22,6 +22,16 @@ class Radverk < Formula
     sha256 "692542e4bb06776a714e76e048792757348a304f037be7ba55788dbf9f47e5d4"
   end
 
+  resource "xelite" do
+    url "https://api.nuget.org/v3-flatcontainer/microsoft.sqlserver.xevent.xelite/2024.2.5.1/microsoft.sqlserver.xevent.xelite.2024.2.5.1.nupkg", using: :nounzip
+    sha256 "64c47a0541c672b3b0ce148d24b782b3a4f237cb008cca4005547baccc7447ad"
+  end
+
+  resource "hashing" do
+    url "https://api.nuget.org/v3-flatcontainer/system.io.hashing/8.0.0/system.io.hashing.8.0.0.nupkg", using: :nounzip
+    sha256 "b33386b744cd068e9d11d0b781fe87f9ef585b7370d30a1ae949c218618ae5c1"
+  end
+
   def install
     bin.install "radverk"
     doc.install "LICENSE", "THIRD-PARTY-NOTICES.txt", "COPYRIGHT-library.html"
@@ -34,6 +44,14 @@ class Radverk < Formula
       system "/usr/bin/unzip", "-q", Dir["*.nupkg"].fetch(0), "tools/net10.0/any/*", "license.txt"
       root.install "tools/net10.0/any" => "sqlpackage"
       root.install "license.txt" => "SQLPACKAGE-LICENSE.txt"
+    end
+    resource("xelite").stage do
+      system "/usr/bin/unzip", "-q", Dir["*.nupkg"].fetch(0), "lib/net8.0/Microsoft.SqlServer.XEvent.XELite.dll"
+      (root/"sqlpackage/xel").install "lib/net8.0/Microsoft.SqlServer.XEvent.XELite.dll"
+    end
+    resource("hashing").stage do
+      system "/usr/bin/unzip", "-q", Dir["*.nupkg"].fetch(0), "lib/net8.0/System.IO.Hashing.dll"
+      (root/"sqlpackage/xel").install "lib/net8.0/System.IO.Hashing.dll"
     end
     %w[radverk-sql radverk-bacpac].each do |name|
       (root/"sqlpackage").install "#{name}.dll"
