@@ -10,7 +10,9 @@ brew install jnordlund/radverk/radverk
 
 Run `radverk --version` to check the installation. Start `radverk` to try the demo without a database.
 
-Radverk 0.3.0 includes live syntax checks, SQL formatting (F7), current-statement execution (F8), BACPAC/DACPAC tools and support for offline XEL files. The formula downloads a private .NET 10 runtime, SqlPackage, XELite and System.IO.Hashing from Microsoft and verifies each checksum. No separate SDK or system-wide .NET installation is required.
+Radverk 0.4.0 includes a [CLI and local MCP server for coding agents](https://jnordlund.github.io/radverk/docs/agents/). Profiles stay private until you grant access. You can also change an expired SQL Server password during interactive sign-in.
+
+The installation includes live syntax checks, SQL formatting (F7), current-statement execution (F8), BACPAC/DACPAC tools and support for offline XEL files. The formula downloads a private .NET 10 runtime, SqlPackage, XELite and System.IO.Hashing from Microsoft and verifies each checksum. No separate SDK or system-wide .NET installation is required.
 
 ## Upgrade
 
