@@ -1,9 +1,9 @@
 class Radverk < Formula
   desc "SQL Server workspace for the terminal"
   homepage "https://github.com/jnordlund/radverk"
-  url "https://github.com/jnordlund/radverk/releases/download/v0.7.4/radverk-0.7.4-aarch64-apple-darwin.tar.gz"
-  version "0.7.4"
-  sha256 "651b7e4ed75cda4329b04bb5b1e40f54ba7ed0903f1e1f405dc5c202fa754745"
+  url "https://github.com/jnordlund/radverk/releases/download/v0.7.5/radverk-0.7.5-aarch64-apple-darwin.tar.gz"
+  version "0.7.5"
+  sha256 "42d1bd4a43d98d605a40851497f9592ab588515aaeb65770e9bfd8e3784df728"
   license "MIT"
 
   depends_on arch: :arm64
