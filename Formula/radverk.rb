@@ -1,9 +1,9 @@
 class Radverk < Formula
   desc "SQL Server workspace for the terminal"
   homepage "https://github.com/jnordlund/radverk"
-  url "https://github.com/jnordlund/radverk/releases/download/v0.7.5/radverk-0.7.5-aarch64-apple-darwin.tar.gz"
-  version "0.7.5"
-  sha256 "42d1bd4a43d98d605a40851497f9592ab588515aaeb65770e9bfd8e3784df728"
+  url "https://github.com/jnordlund/radverk/releases/download/v0.8.0/radverk-0.8.0-aarch64-apple-darwin.tar.gz"
+  version "0.8.0"
+  sha256 "660f1cf73c576bec74eb60eb83b3ba3f5112bb750995a5d985dcc4502834feb3"
   license "MIT"
 
   depends_on arch: :arm64
@@ -34,6 +34,8 @@ class Radverk < Formula
 
   def install
     bin.install "radverk"
+    # Upgrade rehearsals can start with an older archive without the plugin.
+    (pkgshare/"rex").install "radverk.lua" if File.file?("radverk.lua")
     doc.install "LICENSE", "THIRD-PARTY-NOTICES.txt", "COPYRIGHT-library.html"
 
     # Keep the runtime private to this keg. Use the dependency graph from
@@ -69,10 +71,19 @@ class Radverk < Formula
   def caveats
     return if version <= Version.new("0.7.2")
 
-    <<~EOS
+    message = <<~EOS
       To install or update the optional agent skill for your user, run:
         radverk skill install --user
     EOS
+    plugin = pkgshare/"rex/radverk.lua"
+    if plugin.file?
+      message += <<~EOS
+        Optional Rex plugin (activate manually):
+          #{opt_pkgshare}/rex/radverk.lua
+        See https://radverk.dev/docs/agent-tui/#set-up-the-plugin
+      EOS
+    end
+    message
   end
 
   test do
